@@ -264,18 +264,26 @@ main details:after,.make details:before,.guide details:first-of-type:before{back
 .make details:before,.guide details:first-of-type:before{top:-1px;bottom:auto}
 .kicker:before,main .jump:after,.collection .compare:after,.guide details a:after,main details:after,.make details:before,.guide details:first-of-type:before{transform:scaleX(var(--draw,1));transform-origin:left center}
 @keyframes appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes afterHeadline{from{visibility:hidden;opacity:0;translate:0 8px}to{visibility:visible;opacity:1;translate:0 0}}
 @keyframes letterRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes dissolve{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
  .waiting{opacity:0}
+ .leadText{
+   --letter-gap:.2s;
+   --letter-duration:.5s;
+   /* The final punctuation has --i:14. */
+   --headline-end:calc(14 * var(--letter-gap) + var(--letter-duration));
+ }
  .headline > span{
    display:inline-block;
-   animation:letterRise .5s cubic-bezier(.33333,.66667,.66667,1) calc(var(--i) * .2s) backwards;
+   animation:letterRise var(--letter-duration) cubic-bezier(.33333,.66667,.66667,1) calc(var(--i) * var(--letter-gap)) backwards;
  }
- .in-view,.leadText > :not(h1){animation:appear .93s cubic-bezier(.22,.61,.35,1) var(--delay,0s) backwards}
+ .in-view{animation:appear .93s cubic-bezier(.22,.61,.35,1) var(--delay,0s) backwards}
  [data-fade].in-view{animation:dissolve 1.12s cubic-bezier(.34,0,.26,1) var(--delay,0s) backwards}
  .waiting:focus-within,.in-view:focus-within{opacity:1;animation:none}
- .leadText p{--delay:.15s}.leadText .jump{--delay:.28s}
+ .leadText p,.leadText .jump{animation:afterHeadline .93s cubic-bezier(.22,.61,.35,1) calc(var(--headline-end) + .1s) backwards}
+ .leadText .jump{animation-delay:calc(var(--headline-end) + .23s)}
  main details[open]>:not(summary){animation:appear .48s ease-out backwards}
 }
 @media print{.waiting,.in-view,.finish>div{opacity:1}.finish,.with-rule{--draw:1!important;--dot:1!important}}
