@@ -270,8 +270,8 @@ main details:after,.make details:before,.guide details:first-of-type:before{back
 @media(prefers-reduced-motion:no-preference){
  .waiting{opacity:0}
  .leadText{
-   --letter-gap:.09s;
-   --letter-duration:.44s;
+   --letter-gap:.145s;
+   --letter-duration:.47s;
    /* The final punctuation has --i:14. */
    --headline-end:calc(14 * var(--letter-gap) + var(--letter-duration));
  }
