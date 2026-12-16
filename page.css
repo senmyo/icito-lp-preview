@@ -21,19 +21,21 @@ button[hidden],[hidden]{display:none!important}
 .stage{height:clamp(345px,min(122vw,63svh),680px);background:#c5c0b8;position:relative;overflow:hidden;isolation:isolate;color:white;container-type:size}
 #slides{height:100%;touch-action:pan-y pinch-zoom;isolation:isolate}
 .slide,.slide img{position:absolute;inset:0;height:100%;width:100%}
-.slide{opacity:0;pointer-events:none;transition:opacity .775s cubic-bezier(.45,0,.4,1);mix-blend-mode:plus-lighter}
+.slide{opacity:0;pointer-events:none;mix-blend-mode:plus-lighter}
+.stage.cycling .slide{transition:opacity .775s cubic-bezier(.45,0,.4,1)}
 .slide.selected{opacity:1;pointer-events:auto}
 .slide img{object-fit:cover;object-position:49% 50%}
-.group img{object-position:39% 50%}
-/* The still life has a wide row of five products. On tall screens, extend
-   only the wall (top 28%) and foreground (bottom 13%) of the same photo. */
-@container (aspect-ratio < 100/97){
- .group{--space:calc(100% - 97cqw);--scene:url("media/all.webp")}
- .group img{height:97cqw;top:calc(var(--space) * .65)}
- .group:before,.group:after{content:"";position:absolute;left:0;right:0;z-index:1;background-image:var(--scene);background-repeat:no-repeat;pointer-events:none}
- .group:before{top:0;height:calc(27.16cqw + var(--space) * .65);background-size:136.544% 357.143%;background-position:39% top}
- .group:after{bottom:0;height:calc(12.61cqw + var(--space) * .35);background-size:136.544% 769.231%;background-position:39% bottom}
+/* The movie and still have identical framing. Only the extra wall and
+   foreground extend outside the frame on a wide screen. */
+.group{overflow:hidden;mix-blend-mode:normal}
+.group img,.group video{
+ position:absolute;left:0;top:65%;transform:translateY(-65%);
+ width:100%;height:100%;height:clamp(100%,122.12cqw,125.9%);
+ object-fit:cover;object-position:39% 65%;pointer-events:none
 }
+.group video{opacity:0}
+.group video[data-ready]{opacity:1}
+.group video::-webkit-media-controls,.group video::-webkit-media-controls-start-playback-button{display:none!important}
 .lead{position:relative;overflow:hidden;isolation:isolate}
 .leadText{padding:36px 0 58px;margin-left:9%;position:relative}
 .rings{position:absolute;width:55%;max-width:330px;right:-24%;top:-1%;stroke-width:.95;color:#b3997a;opacity:.55;z-index:-1;overflow:visible;transform:rotate(-12deg)}

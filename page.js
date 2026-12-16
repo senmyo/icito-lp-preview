@@ -34,13 +34,36 @@ for(let i=0;i<5;i++){
 const menu=$('#menu'), product=$('#product'),comparison=$('#comparison');
 const stage=$('.stage'),slides=$$('.slide');
 let slideIndex=0,active=-1,view=0,backToCompare=false;
-let timer,stageVisible=true,holding=false;
+const sunlight=$('#sunlight');
+let timer,lightStop,stageVisible=true,holding=false;
+function syncLight(){
+ const play=stageVisible&&!reduced.matches&&!document.hidden&&!$('dialog[open]');
+ clearTimeout(lightStop);
+ if(!play){
+   sunlight.pause();
+   if(reduced.matches)sunlight.removeAttribute('data-ready');
+   return
+ }
+ // Keep the light moving until the last frame of the crossfade.
+ if(slideIndex!==0){
+   if(!sunlight.paused)lightStop=setTimeout(()=>sunlight.pause(),790);
+   return
+ }
+ if(!sunlight.paused||sunlight.error)return;
+ sunlight.muted=true;
+ sunlight.play().catch(()=>{if(sunlight.paused)sunlight.removeAttribute('data-ready')});
+}
+sunlight.addEventListener('playing',()=>sunlight.setAttribute('data-ready',''));
+sunlight.addEventListener('error',()=>sunlight.removeAttribute('data-ready'));
 function schedule(){
  clearTimeout(timer);
+ syncLight();
  if(reduced.matches||stage.querySelector(".slide:focus-visible")||!stageVisible||holding||document.hidden||$('dialog[open]'))return;
  timer=setTimeout(()=>goSlide(slideIndex+1),2600);
 }
 function goSlide(n){
+ // Start fading only on navigation, so a slow first paint never adds all three images.
+ stage.classList.add('cycling');
  slideIndex=(n+slides.length)%slides.length;
  slides.forEach((el,i)=>{el.inert=i!==slideIndex;el.classList.toggle('selected',!el.inert)});
  // A timed transition must never change a shopper's chosen colour.
