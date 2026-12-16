@@ -264,10 +264,15 @@ main details:after,.make details:before,.guide details:first-of-type:before{back
 .make details:before,.guide details:first-of-type:before{top:-1px;bottom:auto}
 .kicker:before,main .jump:after,.collection .compare:after,.guide details a:after,main details:after,.make details:before,.guide details:first-of-type:before{transform:scaleX(var(--draw,1));transform-origin:left center}
 @keyframes appear{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes letterRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes dissolve{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
  .waiting{opacity:0}
- .in-view,.leadText > *{animation:appear .93s cubic-bezier(.22,.61,.35,1) var(--delay,0s) backwards}
+ .headline > span{
+   display:inline-block;
+   animation:letterRise .5s cubic-bezier(.33333,.66667,.66667,1) calc(var(--i) * .2s) backwards;
+ }
+ .in-view,.leadText > :not(h1){animation:appear .93s cubic-bezier(.22,.61,.35,1) var(--delay,0s) backwards}
  [data-fade].in-view{animation:dissolve 1.12s cubic-bezier(.34,0,.26,1) var(--delay,0s) backwards}
  .waiting:focus-within,.in-view:focus-within{opacity:1;animation:none}
  .leadText p{--delay:.15s}.leadText .jump{--delay:.28s}
